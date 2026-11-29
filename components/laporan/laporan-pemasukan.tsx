@@ -2,7 +2,6 @@
 
 import { CategoryNotesModal } from "@/components/ui/category-notes-modal";
 import { getExpenseTypeIcon } from "@/components/ui/expense-type-pills";
-import { OwnerBadge } from "@/components/ui/owner-badge";
 import { useAuth } from "@/lib/client/auth-context";
 import {
   HOUSEHOLD_MEMBERS,
@@ -623,7 +622,6 @@ export function LaporanPemasukanView({
                                 {item.kategori_label || "Tanpa kategori"}
                               </span>
                             </div>
-                            <OwnerBadge userId={item.kategori_user_id} />
                           </div>
                           <div className="rounded-xl bg-gray-50 px-3 py-1.5 text-right dark:bg-slate-800/70">
                             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-gray-500 dark:text-slate-400">
@@ -651,7 +649,6 @@ export function LaporanPemasukanView({
                       <thead>
                         <tr className="bg-gray-50 text-left text-gray-600 dark:bg-slate-800/60 dark:text-slate-200">
                           <th className="px-5 py-4 font-semibold">Kategori</th>
-                          <th className="px-5 py-4 font-semibold">Oleh</th>
                           <th className="px-5 py-4 font-semibold">
                             Jumlah data
                           </th>
@@ -682,9 +679,6 @@ export function LaporanPemasukanView({
                                 )}
                                 {item.kategori_label || "Tanpa kategori"}
                               </div>
-                            </td>
-                            <td className="px-5 py-4">
-                              <OwnerBadge userId={item.kategori_user_id} />
                             </td>
                             <td className="px-5 py-4 text-gray-600 dark:text-slate-300">
                               {item.count}
