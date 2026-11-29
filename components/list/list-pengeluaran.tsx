@@ -31,7 +31,7 @@ import {
   Trash2,
   Wallet,
 } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const PAGE_SIZE = 20;
 
@@ -96,11 +96,6 @@ export function ListPengeluaranView({ startDate, endDate, ownerId }: Props) {
     );
     observerRef.current.observe(node);
   }, []);
-
-  const expenseTypeMap = useMemo(
-    () => new Map(expenseTypes.map((item) => [item.id, item])),
-    [expenseTypes],
-  );
 
   const fetchExpenseTypes = useCallback(async () => {
     try {
@@ -296,7 +291,14 @@ export function ListPengeluaranView({ startDate, endDate, ownerId }: Props) {
                       <p className="text-xs font-semibold text-gray-500 dark:text-slate-400">
                         {formatDate(note.tanggal)}
                       </p>
-                      <div className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-cyan-50 px-2.5 py-1 text-xs font-semibold text-cyan-700 dark:bg-cyan-950/40 dark:text-cyan-200">
+                      <div
+                        className={
+                          "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold " +
+                          (note.kategori_deleted
+                            ? "bg-slate-100 text-slate-500 dark:bg-slate-800/60 dark:text-slate-400"
+                            : "bg-cyan-50 text-cyan-700 dark:bg-cyan-950/40 dark:text-cyan-200")
+                        }
+                      >
                         {getExpenseTypeIcon(
                           categoryIcon,
                           categoryLabel,
@@ -405,7 +407,14 @@ export function ListPengeluaranView({ startDate, endDate, ownerId }: Props) {
                           <OwnerBadge userId={note.user_id} />
                         </td>
                         <td className="px-5 py-4 align-top sm:px-6">
-                          <div className="inline-flex items-center gap-2 rounded-full bg-cyan-50 px-3.5 py-1.5 text-sm font-semibold text-cyan-700 dark:bg-cyan-950/40 dark:text-cyan-200">
+                          <div
+                            className={
+                              "inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold " +
+                              (note.kategori_deleted
+                                ? "bg-slate-100 text-slate-500 dark:bg-slate-800/60 dark:text-slate-400"
+                                : "bg-cyan-50 text-cyan-700 dark:bg-cyan-950/40 dark:text-cyan-200")
+                            }
+                          >
                             {getExpenseTypeIcon(
                               categoryIcon,
                               categoryLabel,
@@ -625,8 +634,7 @@ export function ListPengeluaranView({ startDate, endDate, ownerId }: Props) {
                 <p className="mt-1 text-sm text-gray-500 dark:text-slate-300">
                   Catatan{" "}
                   <span className="font-medium text-gray-900 dark:text-slate-100">
-                    {expenseTypeMap.get(pendingDeleteNote.kategori_id)?.label ||
-                      "tanpa kategori"}
+                    {pendingDeleteNote.kategori_label || "tanpa kategori"}
                   </span>{" "}
                   pada tanggal{" "}
                   <span className="font-medium text-gray-900 dark:text-slate-100">

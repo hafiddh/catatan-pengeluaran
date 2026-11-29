@@ -3,6 +3,7 @@ import { apiFetch, getErrorMessage } from "./api";
 
 export type ExpenseType = {
   id: string;
+  user_id: string;
   label: string;
   icon: string;
   created_at: string;

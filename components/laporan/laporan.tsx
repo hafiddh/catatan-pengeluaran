@@ -22,6 +22,15 @@ function getFirstDayOfMonth(): string {
   return `${getTodayLocalISODate().slice(0, 8)}01`;
 }
 
+function getMonthRange(month: string): { start: string; end: string } {
+  const [year, monthIndex] = month.split("-").map(Number);
+  const lastDay = new Date(year, monthIndex, 0);
+  const local = new Date(
+    lastDay.getTime() - lastDay.getTimezoneOffset() * 60_000,
+  );
+  return { start: `${month}-01`, end: local.toISOString().slice(0, 10) };
+}
+
 const PILL_BASE =
   "inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors";
 const PILL_ON =
@@ -40,6 +49,13 @@ export function LaporanPage() {
     getFirstDayOfMonth(),
   );
   const [endDate, setEndDate] = useState<string>(() => getTodayLocalISODate());
+  const [dateMode, setDateMode] = useState<"range" | "month">("range");
+  const [month, setMonth] = useState<string>(() =>
+    getTodayLocalISODate().slice(0, 7),
+  );
+  const monthRange = getMonthRange(month);
+  const activeStartDate = dateMode === "month" ? monthRange.start : startDate;
+  const activeEndDate = dateMode === "month" ? monthRange.end : endDate;
 
   return (
     <main className="pt-6">
@@ -80,6 +96,35 @@ export function LaporanPage() {
             }
           >
             <div className="min-h-0 overflow-hidden">
+              <div
+                className="flex flex-wrap gap-4 pb-4"
+                role="radiogroup"
+                aria-label="Mode tanggal"
+              >
+                <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-gray-700 dark:text-slate-200">
+                  <input
+                    type="radio"
+                    name="date-mode"
+                    value="range"
+                    checked={dateMode === "range"}
+                    onChange={() => setDateMode("range")}
+                    className="h-4 w-4 accent-cyan-500"
+                  />
+                  Rentang tanggal
+                </label>
+                <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-gray-700 dark:text-slate-200">
+                  <input
+                    type="radio"
+                    name="date-mode"
+                    value="month"
+                    checked={dateMode === "month"}
+                    onChange={() => setDateMode("month")}
+                    className="h-4 w-4 accent-cyan-500"
+                  />
+                  Bulan &amp; tahun
+                </label>
+              </div>
+              {dateMode === "range" ? (
               <div className="grid gap-4 md:grid-cols-[1fr_1fr] md:items-end">
                 <label className="space-y-2">
                   <span className="text-sm font-medium text-gray-700 dark:text-slate-200">
@@ -106,6 +151,21 @@ export function LaporanPage() {
                   />
                 </label>
               </div>
+              ) : (
+                <label className="space-y-2">
+                  <span className="text-sm font-medium text-gray-700 dark:text-slate-200">
+                    Bulan &amp; tahun
+                  </span>
+                  <input
+                    type="month"
+                    value={month}
+                    onChange={(event) => {
+                      if (event.target.value) setMonth(event.target.value);
+                    }}
+                    className="w-full rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-sm text-slate-900 outline-none shadow-[0_14px_36px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-all duration-300 ease-out focus:ring-2 focus:ring-slate-300/60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:focus:ring-slate-500/50 supports-backdrop-filter:bg-white/25 dark:supports-backdrop-filter:bg-slate-900/25"
+                  />
+                </label>
+              )}
               {canFilterOwner && (
                 <div className="space-y-2 pt-4">
                   <span className="text-sm font-medium text-gray-700 dark:text-slate-200">
@@ -146,6 +206,7 @@ export function LaporanPage() {
                   onClick={() => {
                     setStartDate(getFirstDayOfMonth());
                     setEndDate(getTodayLocalISODate());
+                    setMonth(getTodayLocalISODate().slice(0, 7));
                     setOwnerId("");
                   }}
                   className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-white/45 bg-white/35 px-3 py-2 text-xs font-semibold text-slate-900 shadow-[0_10px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:hover:bg-slate-800/45"
@@ -165,14 +226,14 @@ export function LaporanPage() {
 
         {transactionType === "pengeluaran" ? (
           <LaporanPengeluaranView
-            startDate={startDate}
-            endDate={endDate}
+            startDate={activeStartDate}
+            endDate={activeEndDate}
             ownerId={ownerId}
           />
         ) : (
           <LaporanPemasukanView
-            startDate={startDate}
-            endDate={endDate}
+            startDate={activeStartDate}
+            endDate={activeEndDate}
             ownerId={ownerId}
           />
         )}

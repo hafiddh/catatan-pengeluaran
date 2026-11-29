@@ -597,7 +597,14 @@ export function LaporanPemasukanView({
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex min-w-0 flex-wrap items-center gap-2">
-                            <div className="inline-flex min-w-0 items-center gap-2 rounded-full bg-emerald-50 px-3.5 py-1.5 text-sm font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-200">
+                            <div
+                              className={
+                                "inline-flex min-w-0 items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold " +
+                                (item.kategori_deleted
+                                  ? "bg-slate-100 text-slate-500 dark:bg-slate-800/60 dark:text-slate-400"
+                                  : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-200")
+                              }
+                            >
                               {getExpenseTypeIcon(item.icon, item.kategori_label)}
                               <span className="truncate">
                                 {item.kategori_label || "Tanpa kategori"}
@@ -648,7 +655,14 @@ export function LaporanPemasukanView({
                             className="cursor-pointer border-t border-gray-100 transition-colors hover:bg-slate-50/60 dark:border-slate-800 dark:hover:bg-slate-800/30"
                           >
                             <td className="px-5 py-4 font-medium text-gray-900 dark:text-slate-100">
-                              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-200">
+                              <div
+                                className={
+                                  "inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold " +
+                                  (item.kategori_deleted
+                                    ? "bg-slate-100 text-slate-500 dark:bg-slate-800/60 dark:text-slate-400"
+                                    : "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-200")
+                                }
+                              >
                                 {getExpenseTypeIcon(
                                   item.icon,
                                   item.kategori_label,

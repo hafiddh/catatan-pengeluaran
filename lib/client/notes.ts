@@ -21,6 +21,8 @@ export type ShoppingNote = {
   // daftar kategori user yang sedang login.
   kategori_label: string;
   kategori_icon: string;
+  /** true kalau kategori asalnya sudah dihapus (soft delete). */
+  kategori_deleted: boolean;
   jumlah: number;
   nama_barang?: string;
   jumlah_barang?: number;
@@ -55,6 +57,8 @@ export type NotesSummaryItem = {
   kategori_label: string;
   /** Pemilik kategorinya; kosong kalau kategori sudah dihapus. */
   kategori_user_id: string;
+  /** true kalau kategori asalnya sudah dihapus (soft delete). */
+  kategori_deleted: boolean;
   icon: string;
   count: number;
   total: number;

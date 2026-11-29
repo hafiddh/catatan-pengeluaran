@@ -10,6 +10,8 @@ export type ShoppingNote = {
   kategori_id: string;
   kategori_label: string;
   kategori_icon: string;
+  /** true kalau kategori asalnya sudah dihapus (soft delete). */
+  kategori_deleted: boolean;
   jumlah: number;
   nama_barang: string;
   jumlah_barang: number;
@@ -41,6 +43,8 @@ export type NotesSummaryItem = {
   kategori_label: string;
   /** Pemilik kategorinya; kosong kalau kategori sudah dihapus. */
   kategori_user_id: string;
+  /** true kalau kategori asalnya sudah dihapus (soft delete). */
+  kategori_deleted: boolean;
   icon: string;
   count: number;
   total: number;
@@ -75,6 +79,7 @@ type RawNoteRow = {
   kategori_id: string;
   kategori_label: string | null;
   kategori_icon: string | null;
+  kategori_deleted: boolean;
   jumlah: string;
   nama_barang: string | null;
   jumlah_barang: number | null;
@@ -93,6 +98,7 @@ function toShoppingNote(row: RawNoteRow, secret: string): ShoppingNote {
     kategori_id: row.kategori_id,
     kategori_label: row.kategori_label ?? '',
     kategori_icon: row.kategori_icon ?? '',
+    kategori_deleted: row.kategori_deleted,
     jumlah: decryptInt64(secret, row.jumlah),
     nama_barang: row.nama_barang ?? '',
     jumlah_barang: row.jumlah_barang ?? 0,
@@ -111,10 +117,11 @@ const NOTE_COLUMNS = `t.id, t.user_id, t.jenis_transaksi, t.kategori_id, t.jumla
 // kategori milik partner untuk diterjemahkan sendiri.
 const NOTE_SELECT = `SELECT ${NOTE_COLUMNS},
             COALESCE(jp.label, jpm.label, '') AS kategori_label,
-            COALESCE(jp.icon, jpm.icon, '') AS kategori_icon
+            COALESCE(jp.icon, jpm.icon, '') AS kategori_icon,
+            COALESCE(jp.deleted_at, jpm.deleted_at) IS NOT NULL AS kategori_deleted
      FROM transaksi t
-     LEFT JOIN jenis_pengeluaran jp ON jp.id = t.kategori_id AND jp.deleted_at IS NULL
-     LEFT JOIN jenis_pemasukan jpm ON jpm.id = t.kategori_id AND jpm.deleted_at IS NULL`;
+     LEFT JOIN jenis_pengeluaran jp ON jp.id = t.kategori_id
+     LEFT JOIN jenis_pemasukan jpm ON jpm.id = t.kategori_id`;
 
 export async function createShoppingNote(
   secret: string,
@@ -295,16 +302,18 @@ export async function summarizeShoppingNotes(
     label: string;
     icon: string;
     kategori_user_id: string;
+    kategori_deleted: boolean;
     jumlah: string;
   }>(
     `SELECT t.kategori_id,
             COALESCE(jp.label, jpm.label, '') AS label,
             COALESCE(jp.icon, jpm.icon, '') AS icon,
             COALESCE(jp.user_id, jpm.user_id, '') AS kategori_user_id,
+            COALESCE(jp.deleted_at, jpm.deleted_at) IS NOT NULL AS kategori_deleted,
             t.jumlah
      FROM transaksi t
-     LEFT JOIN jenis_pengeluaran jp ON jp.id = t.kategori_id AND jp.deleted_at IS NULL
-     LEFT JOIN jenis_pemasukan jpm ON jpm.id = t.kategori_id AND jpm.deleted_at IS NULL
+     LEFT JOIN jenis_pengeluaran jp ON jp.id = t.kategori_id
+     LEFT JOIN jenis_pemasukan jpm ON jpm.id = t.kategori_id
      WHERE ${conditions.join(' AND ')}`,
     values,
   );
@@ -327,6 +336,7 @@ export async function summarizeShoppingNotes(
         kategori_id: row.kategori_id,
         kategori_label: row.label,
         kategori_user_id: row.kategori_user_id ?? '',
+        kategori_deleted: row.kategori_deleted,
         icon: row.icon,
         count: 1,
         total: jumlah,

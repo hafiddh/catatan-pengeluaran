@@ -204,9 +204,9 @@ export function ExpenseTypePills({
         >
           <span
             aria-hidden="true"
-            className="flex h-6 w-6 items-center justify-center rounded-full border border-dashed border-slate-300/70 leading-none transition-all duration-300 ease-out group-hover:border-slate-400/70 group-hover:bg-white/20 dark:border-slate-600/60 dark:group-hover:border-slate-500/70 dark:group-hover:bg-slate-800/35 sm:h-7 sm:w-7"
+            className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-700 bg-slate-700 text-white leading-none transition-colors duration-200 ease-out group-hover:bg-slate-800 dark:border-slate-600 dark:bg-slate-600 dark:group-hover:bg-slate-500 sm:h-7 sm:w-7"
           >
-            <Plus className="h-3.5 w-3.5" />
+            <Plus className="h-3.5 w-3.5 text-white" strokeWidth={3} />
           </span>
         </button>
       )}
