@@ -32,9 +32,9 @@ function getMonthRange(month: string): { start: string; end: string } {
 }
 
 const PILL_BASE =
-  "inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors";
+  "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition-colors";
 const PILL_ON =
-  "bg-cyan-500 text-white shadow-[0_6px_16px_rgba(6,182,212,0.35)] dark:bg-cyan-600";
+  "bg-cyan-700 text-white dark:bg-cyan-700";
 const PILL_OFF =
   "border border-slate-200 bg-white/40 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-300 dark:hover:bg-slate-800/40";
 
@@ -59,8 +59,9 @@ export function ListNotesPage() {
 
   return (
     <main className="min-h-screen pt-6">
+      <h1 className="sr-only">Daftar Catatan</h1>
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
-        <section className="rounded-3xl border border-white/45 bg-white/35 p-3 shadow-[0_20px_50px_rgba(15,23,42,0.12)] backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/35 supports-backdrop-filter:bg-white/25 dark:supports-backdrop-filter:bg-slate-900/25 sm:p-6">
+        <section className="rounded-3xl border border-white/45 bg-white/35 p-3 shadow-[0_20px_50px_rgba(15,23,42,0.12)] dark:border-slate-700/70 dark:bg-slate-900/35 sm:p-6">
           <button
             type="button"
             onClick={() => setIsFilterOpen((current) => !current)}
@@ -101,7 +102,7 @@ export function ListNotesPage() {
                 role="radiogroup"
                 aria-label="Mode tanggal"
               >
-                <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-gray-700 dark:text-slate-200">
+                <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium text-gray-700 dark:text-slate-200">
                   <input
                     type="radio"
                     name="date-mode"
@@ -112,7 +113,7 @@ export function ListNotesPage() {
                   />
                   Rentang tanggal
                 </label>
-                <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-gray-700 dark:text-slate-200">
+                <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium text-gray-700 dark:text-slate-200">
                   <input
                     type="radio"
                     name="date-mode"
@@ -135,7 +136,7 @@ export function ListNotesPage() {
                     value={startDate}
                     max={endDate || undefined}
                     onChange={(event) => setStartDate(event.target.value)}
-                    className="w-full rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-sm text-slate-900 outline-none shadow-[0_14px_36px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-all duration-300 ease-out focus:ring-2 focus:ring-slate-300/60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:focus:ring-slate-500/50 supports-backdrop-filter:bg-white/25 dark:supports-backdrop-filter:bg-slate-900/25"
+                    className="w-full rounded-xl border border-white/45 bg-white/35 px-4 py-3 text-sm text-slate-900 outline-none transition-all duration-300 ease-out focus:ring-2 focus:ring-slate-300/60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:focus:ring-slate-500/50"
                   />
                 </label>
                 <label className="space-y-2">
@@ -147,7 +148,7 @@ export function ListNotesPage() {
                     value={endDate}
                     min={startDate || undefined}
                     onChange={(event) => setEndDate(event.target.value)}
-                    className="w-full rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-sm text-slate-900 outline-none shadow-[0_14px_36px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-all duration-300 ease-out focus:ring-2 focus:ring-slate-300/60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:focus:ring-slate-500/50 supports-backdrop-filter:bg-white/25 dark:supports-backdrop-filter:bg-slate-900/25"
+                    className="w-full rounded-xl border border-white/45 bg-white/35 px-4 py-3 text-sm text-slate-900 outline-none transition-all duration-300 ease-out focus:ring-2 focus:ring-slate-300/60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:focus:ring-slate-500/50"
                   />
                 </label>
               </div>
@@ -162,7 +163,7 @@ export function ListNotesPage() {
                     onChange={(event) => {
                       if (event.target.value) setMonth(event.target.value);
                     }}
-                    className="w-full rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-sm text-slate-900 outline-none shadow-[0_14px_36px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-all duration-300 ease-out focus:ring-2 focus:ring-slate-300/60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:focus:ring-slate-500/50 supports-backdrop-filter:bg-white/25 dark:supports-backdrop-filter:bg-slate-900/25"
+                    className="w-full rounded-xl border border-white/45 bg-white/35 px-4 py-3 text-sm text-slate-900 outline-none transition-all duration-300 ease-out focus:ring-2 focus:ring-slate-300/60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:focus:ring-slate-500/50"
                   />
                 </label>
               )}
@@ -208,7 +209,7 @@ export function ListNotesPage() {
                     setMonth(getTodayLocalISODate().slice(0, 7));
                     setOwnerId("");
                   }}
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-white/45 bg-white/35 px-3 py-2 text-xs font-semibold text-slate-900 shadow-[0_10px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:hover:bg-slate-800/45"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-white/45 bg-white/35 px-3 py-2 text-xs font-semibold text-slate-900 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:hover:bg-slate-800/45"
                 >
                   <RefreshCcw className="h-4 w-4" />
                   Reset Filter

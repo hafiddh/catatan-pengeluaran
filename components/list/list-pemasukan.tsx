@@ -225,6 +225,18 @@ export function ListPemasukanView({ startDate, endDate, ownerId }: Props) {
     setPendingDeleteNote(null);
   };
 
+  useEffect(() => {
+    if (!editingNote && !pendingDeleteNote) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeEditModal();
+        closeDeleteModal();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [editingNote, pendingDeleteNote]);
+
   const confirmDelete = async () => {
     if (!pendingDeleteNote) return;
     setDeletingId(pendingDeleteNote.id);
@@ -247,7 +259,7 @@ export function ListPemasukanView({ startDate, endDate, ownerId }: Props) {
 
   return (
     <>
-      <section className="rounded-3xl border border-white/45 bg-white/35 shadow-[0_20px_50px_rgba(15,23,42,0.12)] backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/35 supports-backdrop-filter:bg-white/25 dark:supports-backdrop-filter:bg-slate-900/25">
+      <section className="rounded-3xl border border-white/45 bg-white/35 shadow-[0_20px_50px_rgba(15,23,42,0.12)] dark:border-slate-700/70 dark:bg-slate-900/35">
         <div className="border-b border-white/40 px-5 py-4 dark:border-slate-700/70 sm:px-6">
           <div className="flex items-center gap-2">
             <Wallet className="h-4 w-4 text-cyan-600 dark:text-cyan-300" />
@@ -332,7 +344,7 @@ export function ListPemasukanView({ startDate, endDate, ownerId }: Props) {
                               type="button"
                               onClick={() => openEditModal(note)}
                               title="Edit"
-                              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-2xl border border-white/45 bg-white/35 text-slate-700 shadow-[0_10px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-200 dark:hover:bg-slate-800/45"
+                              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-2xl border border-white/45 bg-white/35 text-slate-700 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-200 dark:hover:bg-slate-800/45"
                             >
                               <Pencil className="h-3.5 w-3.5" />
                             </button>
@@ -341,7 +353,7 @@ export function ListPemasukanView({ startDate, endDate, ownerId }: Props) {
                               onClick={() => handleDelete(note)}
                               disabled={deletingId === note.id}
                               title="Hapus"
-                              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-2xl border border-red-200/70 bg-red-50/75 text-red-700 shadow-[0_10px_24px_rgba(239,68,68,0.12)] backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-red-100/80 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-900/80 dark:bg-red-950/35 dark:text-red-200 dark:hover:bg-red-900/35"
+                              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-2xl border border-red-200/70 bg-red-50/75 text-red-700 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-red-100/80 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-900/80 dark:bg-red-950/35 dark:text-red-200 dark:hover:bg-red-900/35"
                             >
                               {deletingId === note.id ? (
                                 <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
@@ -438,7 +450,7 @@ export function ListPemasukanView({ startDate, endDate, ownerId }: Props) {
                                 type="button"
                                 onClick={() => openEditModal(note)}
                                 title="Edit"
-                                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-2xl border border-white/45 bg-white/35 text-slate-700 shadow-[0_10px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-200 dark:hover:bg-slate-800/45"
+                                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-2xl border border-white/45 bg-white/35 text-slate-700 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-200 dark:hover:bg-slate-800/45"
                               >
                                 <Pencil className="h-3.5 w-3.5" />
                               </button>
@@ -447,7 +459,7 @@ export function ListPemasukanView({ startDate, endDate, ownerId }: Props) {
                                 onClick={() => handleDelete(note)}
                                 disabled={deletingId === note.id}
                                 title="Hapus"
-                                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-2xl border border-red-200/70 bg-red-50/75 text-red-700 shadow-[0_10px_24px_rgba(239,68,68,0.12)] backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-red-100/80 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-900/80 dark:bg-red-950/35 dark:text-red-200 dark:hover:bg-red-900/35"
+                                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-2xl border border-red-200/70 bg-red-50/75 text-red-700 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-red-100/80 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-900/80 dark:bg-red-950/35 dark:text-red-200 dark:hover:bg-red-900/35"
                               >
                                 {deletingId === note.id ? (
                                   <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
@@ -482,9 +494,14 @@ export function ListPemasukanView({ startDate, endDate, ownerId }: Props) {
       </section>
 
       {editingNote ? (
-        <div className="-mt-10 fixed inset-0 z-80 flex items-center justify-center bg-slate-950/45 px-3 backdrop-blur-sm">
+        <div className="-mt-10 fixed inset-0 z-80 flex items-center justify-center bg-slate-950/45 px-3">
           <div className="absolute inset-0" onClick={() => closeEditModal()} />
-          <section className="relative z-10 mb-10 max-h-[80vh] w-full max-w-2xl overflow-auto rounded-3xl border border-white/45 bg-white/35 p-3 shadow-[0_24px_60px_rgba(15,23,42,0.22)] backdrop-blur-md dark:border-slate-700/70 dark:bg-slate-900/40 sm:p-6">
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-label="Ubah catatan"
+            className="relative z-10 mb-10 max-h-[80vh] w-full max-w-2xl overflow-auto rounded-3xl border border-white/45 bg-white/35 p-3 shadow-[0_24px_60px_rgba(15,23,42,0.22)] dark:border-slate-700/70 dark:bg-slate-900/40 sm:p-6"
+          >
             <div className="grid grid-cols-1 gap-4">
               <label className="space-y-3">
                 <div className="flex items-center gap-2">
@@ -519,7 +536,7 @@ export function ListPemasukanView({ startDate, endDate, ownerId }: Props) {
                   onChange={(e) => setEditSumber(e.target.value)}
                   placeholder="opsional"
                   disabled={isSubmittingEdit}
-                  className="w-full rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-sm text-slate-900 outline-none shadow-[0_14px_36px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-all duration-300 ease-out focus:ring-2 focus:ring-slate-300/60 disabled:opacity-60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:focus:ring-slate-500/50"
+                  className="w-full rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-sm text-slate-900 outline-none transition-all duration-300 ease-out focus:ring-2 focus:ring-slate-300/60 disabled:opacity-60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:focus:ring-slate-500/50"
                 />
               </label>
 
@@ -536,7 +553,7 @@ export function ListPemasukanView({ startDate, endDate, ownerId }: Props) {
                   placeholder="opsional"
                   rows={2}
                   disabled={isSubmittingEdit}
-                  className="w-full resize-none rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-sm text-slate-900 outline-none shadow-[0_14px_36px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-all duration-300 ease-out focus:ring-2 focus:ring-slate-300/60 disabled:opacity-60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:focus:ring-slate-500/50"
+                  className="w-full resize-none rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-sm text-slate-900 outline-none transition-all duration-300 ease-out focus:ring-2 focus:ring-slate-300/60 disabled:opacity-60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:focus:ring-slate-500/50"
                 />
               </label>
 
@@ -561,7 +578,7 @@ export function ListPemasukanView({ startDate, endDate, ownerId }: Props) {
                 type="button"
                 onClick={() => closeEditModal()}
                 disabled={isSubmittingEdit}
-                className="inline-flex cursor-pointer items-center justify-center rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-sm font-semibold text-slate-900 shadow-[0_10px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:hover:bg-slate-800/45"
+                className="inline-flex cursor-pointer items-center justify-center rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-sm font-semibold text-slate-900 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:hover:bg-slate-800/45"
               >
                 Batal
               </button>
@@ -569,7 +586,7 @@ export function ListPemasukanView({ startDate, endDate, ownerId }: Props) {
                 type="button"
                 onClick={handleUpdate}
                 disabled={isSubmittingEdit}
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-white/70 bg-white/75 px-4 py-3 text-sm font-semibold text-slate-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_12px_28px_rgba(148,163,184,0.16)] backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/85 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-600/80 dark:bg-slate-800/80 dark:text-slate-100 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_12px_28px_rgba(15,23,42,0.45)] dark:hover:bg-slate-700/85"
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-white/70 bg-white/75 px-4 py-3 text-sm font-semibold text-slate-900 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/85 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-600/80 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:bg-slate-700/85"
               >
                 {isSubmittingEdit ? (
                   <>
@@ -589,9 +606,14 @@ export function ListPemasukanView({ startDate, endDate, ownerId }: Props) {
       ) : null}
 
       {pendingDeleteNote ? (
-        <div className="fixed inset-0 z-80 flex items-center justify-center bg-slate-950/45 px-3 backdrop-blur-sm">
+        <div className="fixed inset-0 z-80 flex items-center justify-center bg-slate-950/45 px-3">
           <div className="absolute inset-0" onClick={closeDeleteModal} />
-          <section className="relative z-10 w-full max-w-md rounded-3xl border border-white/45 bg-white/35 p-4 shadow-[0_24px_60px_rgba(15,23,42,0.22)] backdrop-blur-md dark:border-slate-700/70 dark:bg-slate-900/40 sm:p-5">
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-label="Hapus catatan"
+            className="relative z-10 w-full max-w-md rounded-3xl border border-white/45 bg-white/35 p-4 shadow-[0_24px_60px_rgba(15,23,42,0.22)] dark:border-slate-700/70 dark:bg-slate-900/40 sm:p-5"
+          >
             <div className="flex items-start gap-3">
               <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-red-200 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200">
                 <Trash2 className="h-5 w-5" />
@@ -618,7 +640,7 @@ export function ListPemasukanView({ startDate, endDate, ownerId }: Props) {
                 type="button"
                 onClick={closeDeleteModal}
                 disabled={!!deletingId}
-                className="inline-flex cursor-pointer items-center justify-center rounded-2xl border border-white/45 bg-white/35 px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-[0_10px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:hover:bg-slate-800/45"
+                className="inline-flex cursor-pointer items-center justify-center rounded-2xl border border-white/45 bg-white/35 px-4 py-2.5 text-sm font-semibold text-slate-900 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:hover:bg-slate-800/45"
               >
                 Batal
               </button>
@@ -626,7 +648,7 @@ export function ListPemasukanView({ startDate, endDate, ownerId }: Props) {
                 type="button"
                 onClick={confirmDelete}
                 disabled={!!deletingId}
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-red-200/70 bg-red-50/75 px-4 py-2.5 text-sm font-semibold text-red-700 shadow-[0_10px_24px_rgba(239,68,68,0.12)] backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-red-100/80 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-900/80 dark:bg-red-950/35 dark:text-red-200 dark:hover:bg-red-900/35"
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-red-200/70 bg-red-50/75 px-4 py-2.5 text-sm font-semibold text-red-700 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-red-100/80 disabled:cursor-not-allowed disabled:opacity-60 dark:border-red-900/80 dark:bg-red-950/35 dark:text-red-200 dark:hover:bg-red-900/35"
               >
                 {deletingId ? (
                   <>

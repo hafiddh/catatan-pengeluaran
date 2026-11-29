@@ -118,8 +118,8 @@ export const LoginPage = () => {
       <button
         type="button"
         id="theme-toggle"
-        aria-label="Toggle theme"
-        className="cursor-pointer fixed right-2 top-2 z-50 inline-flex h-8 w-8 items-center justify-center rounded-2xl border border-white/45 bg-white/35 text-slate-800 shadow-[0_14px_36px_rgba(15,23,42,0.16)] backdrop-blur-2xl transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 hover:text-slate-700 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:hover:bg-slate-900/55 dark:hover:text-slate-50 sm:right-10 sm:top-10 supports-backdrop-filter:bg-white/25 dark:supports-backdrop-filter:bg-slate-900/25"
+        aria-label="Ganti tema"
+        className="cursor-pointer fixed right-2 top-2 z-50 inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/45 bg-white/35 text-slate-800 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-400/60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:hover:bg-slate-900/55 dark:hover:text-slate-50 dark:focus:ring-slate-400/70 sm:right-10 sm:top-10"
         onClick={() => {
           try {
             const root =
@@ -138,9 +138,9 @@ export const LoginPage = () => {
         }}
       >
         {isDark ? (
-          <Moon className="h-5 w-5 drop-shadow-[0_0_10px_rgba(226,232,240,0.3)]" />
+          <Moon className="h-5 w-5" />
         ) : (
-          <Sun className="h-5 w-5 drop-shadow-[0_0_10px_rgba(255,255,255,0.45)]" />
+          <Sun className="h-5 w-5" />
         )}
       </button>
 
@@ -182,8 +182,8 @@ export const LoginPage = () => {
 
         <div className="flex items-center gap-3 mt-8 mb-4">
           <div className="flex-1 h-px bg-gray-200 dark:bg-slate-700"></div>
-          <span className="text-[10px] uppercase tracking-widest text-gray-400">
-            Powered by
+          <span className="text-xs text-gray-500">
+            Didukung oleh
           </span>
           <div className="flex-1 h-px bg-gray-200 dark:bg-slate-700"></div>
         </div>
@@ -193,11 +193,15 @@ export const LoginPage = () => {
             <img
               src="/images/logo-light.png"
               alt="Logo aplikasi"
+              width={160}
+              height={40}
               className="w-auto h-auto object-contain dark:hidden"
             />
             <img
               src="/images/logo-dark.png"
               alt="Logo aplikasi"
+              width={160}
+              height={40}
               className="hidden w-auto h-auto object-contain dark:block"
             />
           </div>

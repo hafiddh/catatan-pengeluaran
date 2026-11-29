@@ -63,7 +63,7 @@ export function QtyPicker({ value, onChange, disabled }: QtyPickerProps) {
   };
 
   return (
-    <div className="w-full rounded-2xl border border-white/45 bg-white/35 px-2.5 py-0.5 shadow-[0_14px_36px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/35 supports-backdrop-filter:bg-white/25 dark:supports-backdrop-filter:bg-slate-900/25">
+    <div className="w-full rounded-2xl border border-white/45 bg-white/35 px-2.5 py-0.5 dark:border-slate-700/70 dark:bg-slate-900/35">
       <div className="relative">
         <div
           ref={ref}

@@ -150,7 +150,7 @@ export function AmountInput({
         disabled={disabled}
         onClick={() => setIsOpen(true)}
         className={
-          "w-full rounded-2xl border border-white/45 bg-white/35 px-3.5 py-2.5 text-center font-bold shadow-[0_14px_36px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-slate-300/60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:focus:ring-slate-500/50 supports-backdrop-filter:bg-white/25 dark:supports-backdrop-filter:bg-slate-900/25 disabled:opacity-40 " +
+          "w-full rounded-2xl border border-white/45 bg-white/35 px-3.5 py-2.5 text-center font-bold transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-slate-300/60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:focus:ring-slate-500/50 disabled:opacity-40 " +
           (displayResult
             ? "text-slate-900 dark:text-slate-100"
             : "text-slate-400 dark:text-slate-500") +
@@ -166,10 +166,10 @@ export function AmountInput({
         createPortal(
           <>
           <div
-            className="fixed inset-0 z-200 bg-black/40 backdrop-blur-sm"
+            className="fixed inset-0 z-200 bg-black/40"
             onClick={() => setIsOpen(false)}
           />
-          <div className="fixed bottom-0 left-0 right-0 z-201 rounded-t-3xl border-t border-white/30 bg-white/98 shadow-[0_-16px_48px_rgba(15,23,42,0.22)] backdrop-blur-xl dark:border-slate-700/50 dark:bg-slate-900/98">
+          <div className="fixed bottom-0 left-0 right-0 z-201 rounded-t-3xl border-t border-white/30 bg-white/98 shadow-[0_-16px_48px_rgba(15,23,42,0.22)] dark:border-slate-700/50 dark:bg-slate-900/98">
             {/* Result display */}
             <div className="flex items-start justify-between px-5 pb-3 pt-5">
               <div className="min-w-0 flex-1">
@@ -221,7 +221,7 @@ export function AmountInput({
                       "flex h-14 items-center justify-center rounded-2xl text-xl font-semibold transition-all active:scale-95 " +
                       (isSpecial
                         ? "bg-slate-100/80 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
-                        : "bg-white text-slate-900 shadow-[0_2px_8px_rgba(15,23,42,0.07)] dark:bg-slate-800/60 dark:text-slate-100")
+                        : "bg-white text-slate-900 dark:bg-slate-800/60 dark:text-slate-100")
                     }
                   >
                     {label}

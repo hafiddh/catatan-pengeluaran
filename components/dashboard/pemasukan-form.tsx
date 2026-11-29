@@ -25,7 +25,7 @@ function todayLocalISODate(): string {
 }
 
 const inputClass =
-  "w-full rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-base text-slate-900 outline-none shadow-[0_14px_36px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-all duration-300 ease-out focus:ring-2 focus:ring-slate-300/60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:focus:ring-slate-500/50 supports-backdrop-filter:bg-white/25 dark:supports-backdrop-filter:bg-slate-900/25";
+  "w-full rounded-xl border border-white/45 bg-white/35 px-4 py-3 text-base text-slate-900 outline-none transition-all duration-300 ease-out focus:ring-2 focus:ring-slate-300/60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:focus:ring-slate-500/50";
 
 export function PemasukanForm() {
   const [date, setDate] = useState<string>(() => todayLocalISODate());
@@ -218,7 +218,7 @@ export function PemasukanForm() {
           type="button"
           onClick={onSave}
           disabled={isSaving}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/70 bg-white/75 px-3.5 py-2 text-sm font-semibold text-slate-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_12px_28px_rgba(148,163,184,0.16)] backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/85 focus:outline-none focus:ring-2 focus:ring-slate-300/60 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-600/80 dark:bg-slate-800/80 dark:text-slate-100 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_12px_28px_rgba(15,23,42,0.45)] dark:hover:bg-slate-700/85 dark:focus:ring-slate-500/50"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/70 bg-white/75 px-3.5 py-2 text-sm font-semibold text-slate-900 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/85 focus:outline-none focus:ring-2 focus:ring-slate-300/60 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-600/80 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:bg-slate-700/85 dark:focus:ring-slate-500/50"
         >
           {isSaving ? (
             <>

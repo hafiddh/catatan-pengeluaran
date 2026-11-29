@@ -123,6 +123,15 @@ export default function AppShell({ user, children }: AppShellProps) {
     };
   }, [isProfilePreviewOpen]);
 
+  useEffect(() => {
+    if (!isLogoutConfirmOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsLogoutConfirmOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isLogoutConfirmOpen]);
+
   const openProfilePreview = () => {
     if (!profileSrc) return;
     setIsProfilePreviewOpen(true);
@@ -137,7 +146,7 @@ export default function AppShell({ user, children }: AppShellProps) {
       "group relative flex min-w-0 flex-1 flex-col items-center justify-center rounded-2xl px-2 py-2.5 text-center transition-all duration-300 ease-out sm:px-3 sm:py-3",
       "focus:outline-none focus:ring-2 focus:ring-slate-300/60 dark:focus:ring-slate-500/50",
       active
-        ? "-translate-y-0.5 bg-white/60 text-slate-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_12px_28px_rgba(148,163,184,0.16)] dark:bg-slate-800/80 dark:text-white"
+        ? "-translate-y-0.5 bg-white/60 text-slate-950 dark:bg-slate-800/80 dark:text-white"
         : "text-slate-700 hover:bg-white/30 dark:text-slate-200 dark:hover:bg-slate-800/45",
       extraClassName,
     ].join(" ");
@@ -154,7 +163,7 @@ export default function AppShell({ user, children }: AppShellProps) {
     [
       "h-4.5 w-4.5 transition-all duration-300 ease-out sm:h-5 sm:w-5",
       active
-        ? "scale-105 text-slate-800 drop-shadow-[0_0_10px_rgba(255,255,255,0.45)] dark:text-slate-100 dark:drop-shadow-[0_0_14px_rgba(226,232,240,0.35)]"
+        ? "scale-105 text-slate-800 dark:text-slate-100"
         : "text-current group-hover:text-slate-600 dark:group-hover:text-slate-100",
     ].join(" ");
 
@@ -162,13 +171,13 @@ export default function AppShell({ user, children }: AppShellProps) {
     [
       "mb-1 flex h-8 w-8 items-center justify-center rounded-full border transition-all duration-300 ease-out sm:mb-1.5 sm:h-9 sm:w-9",
       active
-        ? "scale-105 border-slate-200 bg-white/90 shadow-[0_8px_20px_rgba(148,163,184,0.18)] dark:border-slate-600/80 dark:bg-slate-700/70"
+        ? "scale-105 border-slate-200 bg-white/90 dark:border-slate-600/80 dark:bg-slate-700/70"
         : "border-transparent bg-transparent group-hover:border-white/35 group-hover:bg-white/20 dark:group-hover:border-slate-700/70 dark:group-hover:bg-slate-800/35",
     ].join(" ");
 
   const navLabelClass = (active: boolean) =>
     [
-      "text-[10px] leading-none transition-all duration-300 ease-out sm:text-xs",
+      "text-xs leading-none transition-all duration-300 ease-out sm:text-xs",
       active
         ? "font-semibold tracking-[0.01em] text-slate-700 dark:text-slate-100"
         : "text-current",
@@ -176,20 +185,17 @@ export default function AppShell({ user, children }: AppShellProps) {
 
   return (
     <div className="relative min-h-screen">
-      <main className="relative z-0 flex items-center justify-center pb-28 sm:pb-32">
-        <div
-          className="relative mx-auto w-full max-w-full px-4 sm:max-w-xl"
-          style={{ overflow: "auto" }}
-        >
+      <div className="relative z-0 flex items-center justify-center pb-28 sm:pb-32">
+        <div className="relative mx-auto w-full max-w-full px-4 sm:max-w-6xl">
           {children}
         </div>
-      </main>
+      </div>
 
       <button
         type="button"
         id="theme-toggle"
-        aria-label="Toggle theme"
-        className="fixed right-2 top-2 z-60 inline-flex h-8 w-8 items-center justify-center rounded-2xl border border-white/45 bg-white/35 text-slate-800 shadow-[0_14px_36px_rgba(15,23,42,0.16)] backdrop-blur-2xl transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 hover:text-slate-700 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:hover:bg-slate-900/55 dark:hover:text-slate-50 sm:right-10 sm:top-10 supports-backdrop-filter:bg-white/25 dark:supports-backdrop-filter:bg-slate-900/25"
+        aria-label="Ganti tema"
+        className="fixed right-2 top-2 z-60 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-2xl border border-white/45 bg-white/35 text-slate-800 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-400/60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:hover:bg-slate-900/55 dark:hover:text-slate-50 dark:focus:ring-slate-400/70 sm:right-10 sm:top-10 supports-backdrop-filter:bg-white/25 dark:supports-backdrop-filter:bg-slate-900/25"
         onClick={() => {
           try {
             const root =
@@ -205,14 +211,14 @@ export default function AppShell({ user, children }: AppShellProps) {
         }}
       >
         {isDark ? (
-          <Moon className="h-5 w-5 drop-shadow-[0_0_10px_rgba(226,232,240,0.3)]" />
+          <Moon className="h-5 w-5" />
         ) : (
-          <Sun className="h-5 w-5 drop-shadow-[0_0_10px_rgba(255,255,255,0.45)]" />
+          <Sun className="h-5 w-5" />
         )}
       </button>
 
       <nav
-        aria-label="Bottom navigation"
+        aria-label="Navigasi utama"
         className="pointer-events-none fixed inset-x-0 bottom-4 z-70 px-4"
       >
         <div className="pointer-events-auto relative mx-auto max-w-full sm:max-w-xl">
@@ -286,7 +292,7 @@ export default function AppShell({ user, children }: AppShellProps) {
                 aria-haspopup={profileSrc ? "dialog" : undefined}
                 aria-disabled={!profileSrc}
                 className={[
-                  "group flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border border-white/65 bg-white/40 p-0.5 shadow-[0_22px_45px_rgba(15,23,42,0.24)] backdrop-blur-2xl transition-all duration-300 ease-out supports-backdrop-filter:bg-white/26 dark:border-slate-700/75 dark:bg-slate-900/40 dark:supports-backdrop-filter:bg-slate-900/24 sm:h-20 sm:w-20",
+                  "group flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border border-white/65 bg-white/40 p-0.5 shadow-[0_22px_45px_rgba(15,23,42,0.24)] transition-all duration-300 ease-out dark:border-slate-700/75 dark:bg-slate-900/40 sm:h-20 sm:w-20",
                   profileSrc
                     ? "pointer-events-auto cursor-zoom-in hover:scale-[1.04] hover:shadow-[0_26px_52px_rgba(15,23,42,0.28)] focus:outline-none focus:ring-2 focus:ring-slate-300/60 dark:focus:ring-slate-500/50"
                     : "cursor-default",
@@ -298,6 +304,8 @@ export default function AppShell({ user, children }: AppShellProps) {
                       <img
                         src={profileSrc}
                         alt={profileName ? `Foto profil ${profileName}` : "Foto profil"}
+                        width={80}
+                        height={80}
                         className="h-full w-full object-cover"
                       />
                       <span className="absolute inset-0 bg-slate-950/0 transition-colors duration-300 group-hover:bg-slate-950/10 dark:group-hover:bg-slate-950/18" />
@@ -315,7 +323,12 @@ export default function AppShell({ user, children }: AppShellProps) {
       {isLogoutConfirmOpen && (
         <div className="fixed inset-0 z-80 flex items-center justify-center bg-slate-950/45 px-3 backdrop-blur-sm">
           <div className="absolute inset-0" onClick={() => setIsLogoutConfirmOpen(false)} />
-          <section className="relative z-10 w-full max-w-sm rounded-3xl border border-white/45 bg-white/35 p-4 shadow-[0_24px_60px_rgba(15,23,42,0.22)] backdrop-blur-md dark:border-slate-700/70 dark:bg-slate-900/40 sm:p-5">
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-label="Konfirmasi keluar"
+            className="relative z-10 w-full max-w-sm rounded-3xl border border-white/45 bg-white/35 p-4 shadow-[0_24px_60px_rgba(15,23,42,0.22)] backdrop-blur-md dark:border-slate-700/70 dark:bg-slate-900/40 sm:p-5"
+          >
             <div className="flex items-start gap-3">
               <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700/80 dark:bg-slate-800/60 dark:text-slate-200">
                 <LogOut className="h-5 w-5" />
@@ -333,14 +346,14 @@ export default function AppShell({ user, children }: AppShellProps) {
               <button
                 type="button"
                 onClick={() => setIsLogoutConfirmOpen(false)}
-                className="inline-flex cursor-pointer items-center justify-center rounded-2xl border border-white/45 bg-white/35 px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-[0_10px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:hover:bg-slate-800/45"
+                className="inline-flex cursor-pointer items-center justify-center rounded-2xl border border-white/45 bg-white/35 px-4 py-2.5 text-sm font-semibold text-slate-900 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:hover:bg-slate-800/45"
               >
                 Batal
               </button>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-white/45 bg-white/35 px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-[0_10px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:hover:bg-slate-800/45"
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-white/45 bg-white/35 px-4 py-2.5 text-sm font-semibold text-slate-900 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:hover:bg-slate-800/45"
               >
                 <LogOut className="h-4 w-4" />
                 Ya, keluar
@@ -365,7 +378,7 @@ export default function AppShell({ user, children }: AppShellProps) {
             <button
               type="button"
               onClick={closeProfilePreview}
-              className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-slate-950/35 text-white transition-all duration-300 ease-out hover:bg-slate-950/55 focus:outline-none focus:ring-2 focus:ring-white/40"
+              className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/35 bg-slate-950/35 text-white transition-all duration-300 ease-out hover:bg-slate-950/55 focus:outline-none focus:ring-2 focus:ring-white/40"
               aria-label="Tutup preview foto profil"
             >
               <X className="h-4.5 w-4.5" />
@@ -375,15 +388,19 @@ export default function AppShell({ user, children }: AppShellProps) {
               <img
                 src={profileSrc}
                 alt={profileName ? `Preview foto profil ${profileName}` : "Preview foto profil"}
+                width={800}
+                height={800}
                 className="h-auto max-h-[72vh] w-full object-cover"
               />
             </div>
 
-            {profileName ? (
-              <p className="px-2 pb-1 pt-3 text-center text-sm font-medium text-slate-700 dark:text-slate-300">
-                {profileName}
-              </p>
-            ) : null}
+            <Link
+              href="/profile"
+              onClick={closeProfilePreview}
+              className="mt-3 block px-2 pb-1 text-center text-sm font-medium text-slate-700 underline-offset-4 hover:underline dark:text-slate-300"
+            >
+              {profileName || "Profil"}
+            </Link>
           </div>
         </div>
       ) : null}

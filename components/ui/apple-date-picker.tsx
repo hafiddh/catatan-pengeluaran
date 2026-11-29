@@ -183,7 +183,7 @@ function WheelColumn({
           transform: "translateY(-50%)",
         }}
       >
-        <div className="h-full rounded-xl border border-white/55 bg-white/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_10px_24px_rgba(148,163,184,0.12)] backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-800/55" />
+        <div className="h-full rounded-xl border border-white/55 bg-white/60 dark:border-slate-700/70 dark:bg-slate-800/55" />
       </div>
     </div>
   );
@@ -264,7 +264,7 @@ export function AppleDatePicker({
   return (
     <div
       className={
-        "w-full rounded-2xl border border-white/45 bg-white/35 px-2.5 py-2.5 shadow-[0_14px_36px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/35 supports-backdrop-filter:bg-white/25 dark:supports-backdrop-filter:bg-slate-900/25 " +
+        "w-full rounded-2xl border border-white/45 bg-white/35 px-2.5 py-2.5 dark:border-slate-700/70 dark:bg-slate-900/35 " +
         (className || "")
       }
     >

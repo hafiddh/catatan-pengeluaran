@@ -137,11 +137,11 @@ async function callScanReceipt(base64: string): Promise<ScannedItem[]> {
 // ─── style constants ──────────────────────────────────────────────────────────
 
 const btnClass =
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-white/45 bg-white/35 px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-[0_10px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:hover:bg-slate-800/45";
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-white/45 bg-white/35 px-4 py-2.5 text-sm font-semibold text-slate-900 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:hover:bg-slate-800/45";
 const btnPrimaryClass =
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-white/70 bg-white/75 px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_12px_28px_rgba(148,163,184,0.16)] backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/85 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-600/80 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:bg-slate-700/85 dark:disabled:opacity-60";
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-white/70 bg-white/75 px-4 py-2.5 text-sm font-semibold text-slate-900 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/85 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-600/80 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:bg-slate-700/85 dark:disabled:opacity-60";
 const inputClass =
-  "w-full rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-sm text-slate-900 outline-none shadow-[0_14px_36px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-all duration-300 ease-out focus:ring-2 focus:ring-slate-300/60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:focus:ring-slate-500/50";
+  "w-full rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-sm text-slate-900 outline-none transition-all duration-300 ease-out focus:ring-2 focus:ring-slate-300/60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:focus:ring-slate-500/50";
 const navBtnClass =
   "inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-xl border border-white/45 bg-white/35 text-slate-600 transition-all duration-200 hover:bg-white/50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-300 dark:hover:bg-slate-800/45";
 
@@ -357,7 +357,7 @@ export function ReceiptScanner({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex justify-center bg-slate-950/45 px-3 backdrop-blur-sm ${step === "wizard" || step === "crop" ? "items-start pt-4 pb-28" : "items-center pb-24"}`}
+      className={`fixed inset-0 z-50 flex justify-center bg-slate-950/45 px-3 ${step === "wizard" || step === "crop" ? "items-start pt-4 pb-28" : "items-center pb-24"}`}
     >
       <div
         className="absolute inset-0"
@@ -365,7 +365,7 @@ export function ReceiptScanner({
       />
 
       <section
-        className="relative z-10 max-h-[calc(100dvh-8rem)] w-full max-w-lg overflow-y-auto rounded-3xl border border-white/45 bg-white/35 p-4 shadow-[0_24px_60px_rgba(15,23,42,0.22)] backdrop-blur-md dark:border-slate-700/70 dark:bg-slate-900/40 sm:p-5"
+        className="relative z-10 max-h-[calc(100dvh-8rem)] w-full max-w-lg overflow-y-auto rounded-3xl border border-white/45 bg-white/35 p-4 shadow-[0_24px_60px_rgba(15,23,42,0.22)] dark:border-slate-700/70 dark:bg-slate-900/40 sm:p-5"
       >
         {/* ── Header ── */}
         <div className="mb-4 flex items-center justify-between gap-2">

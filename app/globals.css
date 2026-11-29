@@ -26,6 +26,40 @@ body {
   @apply font-sans;
 }
 
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  label[for],
+  summary,
+  select {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+/* Kontras AA: naikkan teks abu terang di mode terang dan abu gelap di mode gelap. */
+:root:not(.dark) .text-gray-500,
+:root:not(.dark) .text-gray-400 {
+  color: var(--color-gray-600);
+}
+
+:root:not(.dark) .text-red-500 {
+  color: var(--color-red-700);
+}
+
+html.dark .text-slate-500 {
+  color: var(--color-slate-400);
+}
+
+html.dark .text-red-500 {
+  color: var(--color-red-400);
+}
+
 html,
 body {
   transition:

@@ -14,7 +14,8 @@ export const Dashboard = () => {
 
   return (
     <main className="pt-5">
-      <section className="w-full max-w-2xl rounded-2xl bg-white border border-gray-200 shadow-lg p-6 dark:bg-slate-900 dark:border-slate-700">
+      <h1 className="sr-only">Catat Transaksi</h1>
+      <section className="mx-auto w-full max-w-2xl rounded-2xl bg-white border border-gray-200 shadow-lg p-6 dark:bg-slate-900 dark:border-slate-700">
         <TransactionTypeTabs
           value={transactionType}
           onChange={setTransactionType}

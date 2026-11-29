@@ -89,17 +89,17 @@ const SCOPE_OPTIONS: {
   label: string;
   description: string;
 }[] = [
-  {
-    value: "household",
-    label: "Gabungan",
-    description: `Menganalisa pemasukan ${HOUSEHOLD_LABEL} digabung jadi satu.`,
-  },
-  {
-    value: "own",
-    label: "Punya saya",
-    description: "Hanya menganalisa pemasukan yang kamu catat sendiri.",
-  },
-];
+    {
+      value: "household",
+      label: "Gabungan",
+      description: `Menganalisa pemasukan ${HOUSEHOLD_LABEL} digabung jadi satu.`,
+    },
+    {
+      value: "own",
+      label: "Punya saya",
+      description: "Hanya menganalisa pemasukan yang kamu catat sendiri.",
+    },
+  ];
 
 const PERSONA_OPTIONS = [
   {
@@ -176,6 +176,15 @@ export function LaporanPemasukanView({
     }, 12);
     return () => clearInterval(id);
   }, [analysisResult]);
+
+  useEffect(() => {
+    if (!isAnalysisOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsAnalysisOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isAnalysisOpen]);
 
   const openAnalyze = () => {
     setAnalyzeStep("config");
@@ -306,7 +315,7 @@ export function LaporanPemasukanView({
         aria-label="Analisa pemasukan"
         onClick={openAnalyze}
         disabled={isLoading}
-        className="fixed left-2 top-2 z-60 inline-flex h-8 w-8 items-center justify-center rounded-2xl border border-white/45 bg-white/35 text-slate-800 shadow-[0_14px_36px_rgba(15,23,42,0.16)] backdrop-blur-2xl transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:hover:bg-slate-900/55 dark:hover:text-slate-50 sm:left-10 sm:top-10 supports-backdrop-filter:bg-white/25 dark:supports-backdrop-filter:bg-slate-900/25"
+        className="fixed left-2 top-2 z-60 inline-flex h-8 w-8 items-center justify-center rounded-2xl border border-white/45 bg-white/35 text-slate-800 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/50 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:hover:bg-slate-900/55 dark:hover:text-slate-50 sm:left-10 sm:top-10"
       >
         <DiamondIcon className="h-4 w-4" />
       </button>
@@ -314,10 +323,14 @@ export function LaporanPemasukanView({
       {isAnalysisOpen && (
         <div className="fixed inset-0 z-80 flex items-end justify-center p-0 sm:items-center sm:p-4">
           <div
-            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/50"
             onClick={() => setIsAnalysisOpen(false)}
           />
-          <div className="relative z-10 flex h-[96dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-white/45 bg-white/95 shadow-[0_-12px_48px_rgba(15,23,42,0.2)] backdrop-blur-xl dark:border-slate-700/70 dark:bg-slate-900/95 sm:h-auto sm:max-h-[85dvh] sm:max-w-lg sm:rounded-3xl sm:shadow-[0_24px_64px_rgba(15,23,42,0.24)]">
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="relative z-10 flex h-[96dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-white/45 bg-white/95 shadow-[0_-12px_48px_rgba(15,23,42,0.2)] dark:border-slate-700/70 dark:bg-slate-900/95 sm:h-auto sm:max-h-[85dvh] sm:max-w-lg sm:rounded-3xl sm:shadow-[0_24px_64px_rgba(15,23,42,0.24)]"
+          >
             <div className="flex shrink-0 items-center justify-between border-b border-slate-100/80 px-5 py-4 dark:border-slate-800/70">
               <div className="flex items-center gap-2.5">
                 <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-200">
@@ -365,7 +378,7 @@ export function LaporanPemasukanView({
                       value={analyzeMonth}
                       max={getCurrentYearMonth()}
                       onChange={(e) => setAnalyzeMonth(e.target.value)}
-                      className="w-full mt-2 rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-sm text-slate-900 outline-none shadow-[0_14px_36px_rgba(15,23,42,0.08)] backdrop-blur-sm transition-all duration-300 ease-out focus:ring-2 focus:ring-slate-300/60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:focus:ring-slate-500/50 supports-backdrop-filter:bg-white/25 dark:supports-backdrop-filter:bg-slate-900/25"
+                      className="w-full mt-2 rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-sm text-slate-900 outline-none transition-all duration-300 ease-out focus:ring-2 focus:ring-slate-300/60 dark:border-slate-700/70 dark:bg-slate-900/35 dark:text-slate-100 dark:focus:ring-slate-500/50"
                     />
                   </label>
 
@@ -384,7 +397,7 @@ export function LaporanPemasukanView({
                               onClick={() => setAnalyzeScope(option.value)}
                               className={
                                 isSelected
-                                  ? "rounded-full bg-cyan-500 px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(6,182,212,0.35)] transition-colors dark:bg-cyan-600"
+                                  ? "rounded-full bg-cyan-700 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors dark:bg-cyan-700"
                                   : "rounded-full border border-slate-200 bg-white/40 px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-300 dark:hover:bg-slate-800/40"
                               }
                             >
@@ -438,7 +451,7 @@ export function LaporanPemasukanView({
                             onClick={() => setAnalyzePersona(option.value)}
                             className={
                               isSelected
-                                ? "rounded-full bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(16,185,129,0.35)] transition-colors dark:bg-emerald-600"
+                                ? "rounded-full bg-emerald-700 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors dark:bg-emerald-700"
                                 : "rounded-full border border-slate-200 bg-white/40 px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-300 dark:hover:bg-slate-800/40"
                             }
                           >
@@ -458,7 +471,7 @@ export function LaporanPemasukanView({
                   <button
                     type="button"
                     onClick={startAnalysis}
-                    className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(16,185,129,0.35)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-emerald-400 active:translate-y-0 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                    className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-emerald-800 active:translate-y-0 dark:bg-emerald-700 dark:hover:bg-emerald-700"
                   >
                     <DiamondIcon className="h-4 w-4" />
                     Mulai Analisa
@@ -467,9 +480,9 @@ export function LaporanPemasukanView({
               ) : isAnalyzing ? (
                 <div className="flex min-h-60 flex-col items-center justify-center gap-6">
                   <div className="relative mb-6 flex items-center justify-center">
-                    <span className="absolute h-16 w-16 animate-ping rounded-full bg-emerald-400/20 dark:bg-emerald-500/15" />
-                    <span className="absolute h-10 w-10 animate-ping rounded-full bg-emerald-400/30 dark:bg-emerald-500/25 [animation-delay:200ms]" />
-                    <LoaderCircle className="relative h-8 w-8 animate-spin text-emerald-500" />
+                    <span className="absolute h-16 w-16 animate-ping rounded-full bg-emerald-400/20 dark:bg-emerald-700/15" />
+                    <span className="absolute h-10 w-10 animate-ping rounded-full bg-emerald-400/30 dark:bg-emerald-700/25 [animation-delay:200ms]" />
+                    <LoaderCircle className="relative h-8 w-8 animate-spin text-emerald-700" />
                   </div>
                   <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
                     Lagi ngitung-ngitung pemasukan kamu...
@@ -495,7 +508,7 @@ export function LaporanPemasukanView({
                             {i === arr.length - 1 &&
                               typedResult.length < analysisResult.length && (
                                 <span
-                                  className="animate-blink ml-0.5 inline-block w-0.5 bg-emerald-500 align-middle"
+                                  className="animate-blink ml-0.5 inline-block w-0.5 bg-emerald-700 align-middle"
                                   style={{ height: "1em" }}
                                 />
                               )}{" "}
@@ -520,7 +533,7 @@ export function LaporanPemasukanView({
                           {i === arr.length - 1 &&
                             typedResult.length < analysisResult.length && (
                               <span
-                                className="animate-blink ml-0.5 inline-block w-0.5 bg-emerald-500 align-middle"
+                                className="animate-blink ml-0.5 inline-block w-0.5 bg-emerald-700 align-middle"
                                 style={{ height: "1em" }}
                               />
                             )}
@@ -534,7 +547,7 @@ export function LaporanPemasukanView({
         </div>
       )}
 
-      <section className="rounded-3xl border border-white/45 bg-white/35 p-5 shadow-[0_20px_50px_rgba(15,23,42,0.12)] backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/35 supports-backdrop-filter:bg-white/25 dark:supports-backdrop-filter:bg-slate-900/25 sm:p-6">
+      <section className="rounded-3xl border border-white/45 bg-white/35 p-5 shadow-[0_20px_50px_rgba(15,23,42,0.12)] dark:border-slate-700/70 dark:bg-slate-900/35 sm:p-6">
         <div className="mb-5 flex items-center gap-2">
           <Wallet className="h-4 w-4 text-emerald-600 dark:text-emerald-300" />
           <h2 className="text-base font-semibold text-gray-900 dark:text-slate-100">
@@ -554,7 +567,7 @@ export function LaporanPemasukanView({
         ) : (
           <>
             <div className="grid w-full grid-cols-2 gap-4">
-              <div className="rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-center shadow-[0_10px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/35">
+              <div className="rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-center dark:border-slate-700/70 dark:bg-slate-900/35">
                 <p className="text-sm text-gray-500 dark:text-slate-300">
                   Total data
                 </p>
@@ -562,7 +575,7 @@ export function LaporanPemasukanView({
                   {summary?.total_count ?? 0}
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-center shadow-[0_10px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/35">
+              <div className="rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-center dark:border-slate-700/70 dark:bg-slate-900/35">
                 <p className="text-sm text-gray-500 dark:text-slate-300">
                   Jumlah kategori
                 </p>
@@ -570,7 +583,7 @@ export function LaporanPemasukanView({
                   {summary?.categories.length ?? 0}
                 </p>
               </div>
-              <div className="col-span-2 rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-center shadow-[0_10px_24px_rgba(15,23,42,0.08)] backdrop-blur-sm dark:border-slate-700/70 dark:bg-slate-900/35">
+              <div className="col-span-2 rounded-2xl border border-white/45 bg-white/35 px-4 py-3 text-center dark:border-slate-700/70 dark:bg-slate-900/35">
                 <p className="text-sm text-gray-500 dark:text-slate-300">
                   Total nominal
                 </p>

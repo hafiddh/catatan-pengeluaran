@@ -99,10 +99,15 @@ export function CategoryNotesModal({
   return (
     <div className="fixed inset-0 z-80 flex items-end justify-center p-0 sm:items-center sm:p-4">
       <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/50"
         onClick={onClose}
       />
-      <div className="relative z-10 flex h-[96dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-white/45 bg-white/95 shadow-[0_-12px_48px_rgba(15,23,42,0.2)] backdrop-blur-xl dark:border-slate-700/70 dark:bg-slate-900/95 sm:h-auto sm:max-h-[85dvh] sm:max-w-lg sm:rounded-3xl sm:shadow-[0_24px_64px_rgba(15,23,42,0.24)]">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Detail transaksi ${kategoriLabel}`}
+        className="relative z-10 flex h-[96dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-white/45 bg-white/95 shadow-[0_-12px_48px_rgba(15,23,42,0.2)] dark:border-slate-700/70 dark:bg-slate-900/95 sm:h-auto sm:max-h-[85dvh] sm:max-w-lg sm:rounded-3xl sm:shadow-[0_24px_64px_rgba(15,23,42,0.24)]"
+      >
         {/* Header */}
         <div className="flex shrink-0 items-center justify-between border-b border-slate-100/80 px-5 py-4 dark:border-slate-800/70">
           <div className="flex items-center gap-2.5 min-w-0">

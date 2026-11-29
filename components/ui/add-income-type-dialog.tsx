@@ -67,10 +67,10 @@ export function AddIncomeTypeDialog({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/50"
         onClick={onClose}
       />
-      <div className="relative z-10 w-full max-w-sm rounded-2xl border border-white/45 bg-white/95 p-6 shadow-[0_24px_64px_rgba(15,23,42,0.22)] backdrop-blur-xl dark:border-slate-700/70 dark:bg-slate-900/95">
+      <div className="relative z-10 w-full max-w-sm rounded-2xl border border-white/45 bg-white/95 p-6 shadow-[0_24px_64px_rgba(15,23,42,0.22)] dark:border-slate-700/70 dark:bg-slate-900/95">
         <div className="mb-5 flex items-center justify-between">
           <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
             Tambah jenis pemasukan
@@ -98,7 +98,7 @@ export function AddIncomeTypeDialog({
             }}
             onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
             placeholder="contoh: Gaji"
-            className="w-full rounded-xl border border-slate-200/70 bg-white/60 px-3 py-2.5 text-sm text-slate-900 outline-none shadow-sm backdrop-blur-sm transition-all focus:ring-2 focus:ring-slate-300/60 dark:border-slate-700/70 dark:bg-slate-800/60 dark:text-slate-100 dark:focus:ring-slate-500/50"
+            className="w-full rounded-xl border border-slate-200/70 bg-white/60 px-3 py-2.5 text-sm text-slate-900 outline-none shadow-sm transition-all focus:ring-2 focus:ring-slate-300/60 dark:border-slate-700/70 dark:bg-slate-800/60 dark:text-slate-100 dark:focus:ring-slate-500/50"
           />
         </div>
 
