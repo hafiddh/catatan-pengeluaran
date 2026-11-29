@@ -327,7 +327,7 @@ export default function AppShell({ user, children }: AppShellProps) {
             role="dialog"
             aria-modal="true"
             aria-label="Konfirmasi keluar"
-            className="relative z-10 w-full max-w-sm rounded-3xl border border-white/45 bg-white/35 p-4 shadow-[0_24px_60px_rgba(15,23,42,0.22)] backdrop-blur-md dark:border-slate-700/70 dark:bg-slate-900/40 sm:p-5"
+            className="relative z-10 w-full max-w-sm rounded-3xl border border-white/45 bg-white/95 p-4 shadow-[0_24px_60px_rgba(15,23,42,0.22)] dark:border-slate-700/70 dark:bg-slate-900/95 sm:p-5"
           >
             <div className="flex items-start gap-3">
               <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700/80 dark:bg-slate-800/60 dark:text-slate-200">

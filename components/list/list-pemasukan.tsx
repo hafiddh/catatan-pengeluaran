@@ -500,7 +500,7 @@ export function ListPemasukanView({ startDate, endDate, ownerId }: Props) {
             role="dialog"
             aria-modal="true"
             aria-label="Ubah catatan"
-            className="relative z-10 mb-10 max-h-[80vh] w-full max-w-2xl overflow-auto rounded-3xl border border-white/45 bg-white/35 p-3 shadow-[0_24px_60px_rgba(15,23,42,0.22)] dark:border-slate-700/70 dark:bg-slate-900/40 sm:p-6"
+            className="relative z-10 mb-10 max-h-[80vh] w-full max-w-2xl overflow-auto rounded-3xl border border-white/45 bg-white/95 p-3 shadow-[0_24px_60px_rgba(15,23,42,0.22)] dark:border-slate-700/70 dark:bg-slate-900/95 sm:p-6"
           >
             <div className="grid grid-cols-1 gap-4">
               <label className="space-y-3">
@@ -612,7 +612,7 @@ export function ListPemasukanView({ startDate, endDate, ownerId }: Props) {
             role="dialog"
             aria-modal="true"
             aria-label="Hapus catatan"
-            className="relative z-10 w-full max-w-md rounded-3xl border border-white/45 bg-white/35 p-4 shadow-[0_24px_60px_rgba(15,23,42,0.22)] dark:border-slate-700/70 dark:bg-slate-900/40 sm:p-5"
+            className="relative z-10 w-full max-w-md rounded-3xl border border-white/45 bg-white/95 p-4 shadow-[0_24px_60px_rgba(15,23,42,0.22)] dark:border-slate-700/70 dark:bg-slate-900/95 sm:p-5"
           >
             <div className="flex items-start gap-3">
               <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-red-200 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200">

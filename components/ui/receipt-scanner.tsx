@@ -365,7 +365,7 @@ export function ReceiptScanner({
       />
 
       <section
-        className="relative z-10 max-h-[calc(100dvh-8rem)] w-full max-w-lg overflow-y-auto rounded-3xl border border-white/45 bg-white/35 p-4 shadow-[0_24px_60px_rgba(15,23,42,0.22)] dark:border-slate-700/70 dark:bg-slate-900/40 sm:p-5"
+        className="relative z-10 max-h-[calc(100dvh-8rem)] w-full max-w-lg overflow-y-auto rounded-3xl border border-white/45 bg-white/95 p-4 shadow-[0_24px_60px_rgba(15,23,42,0.22)] dark:border-slate-700/70 dark:bg-slate-900/95 sm:p-5"
       >
         {/* ── Header ── */}
         <div className="mb-4 flex items-center justify-between gap-2">

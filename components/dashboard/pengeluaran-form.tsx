@@ -365,7 +365,7 @@ export function PengeluaranForm() {
               if (!deletingTypeId) setPendingDeleteType(null);
             }}
           />
-          <section className="relative z-10 w-full max-w-md rounded-3xl border border-white/45 bg-white/35 p-4 shadow-[0_24px_60px_rgba(15,23,42,0.22)] dark:border-slate-700/70 dark:bg-slate-900/40 sm:p-5">
+          <section className="relative z-10 w-full max-w-md rounded-3xl border border-white/45 bg-white/95 p-4 shadow-[0_24px_60px_rgba(15,23,42,0.22)] dark:border-slate-700/70 dark:bg-slate-900/95 sm:p-5">
             <div className="flex items-start gap-3">
               <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-red-200 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200">
                 <Trash2 className="h-5 w-5" />
